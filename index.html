@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Countdown Timer</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3rem;
+      text-shadow: 0 0 10px #00f, 0 0 20px #0ff;
+      margin-bottom: 20px;
+    }
+
+    .countdown {
+      display: flex;
+      gap: 20px;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+      min-width: 80px;
+    }
+
+    .label {
+      font-size: 0.8rem;
+      color: #ddd;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎄 Christmas Countdown 🎅</h1>
+  <div class="countdown" id="christmas"></div>
+
+  <h1>🎆 New Year Countdown 🎉</h1>
+  <div class="countdown" id="newyear"></div>
+
+  <script>
+    function countdown(targetDate, elementId) {
+      function update() {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+
+        if (distance <= 0) {
+          document.getElementById(elementId).innerHTML = "🎉 It's here!";
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById(elementId).innerHTML = `
+          <div class="box">${days}<div class="label">Days</div></div>
+          <div class="box">${hours}<div class="label">Hours</div></div>
+          <div class="box">${minutes}<div class="label">Min</div></div>
+          <div class="box">${seconds}<div class="label">Sec</div></div>
+        `;
+      }
+
+      update();
+      setInterval(update, 1000);
+    }
+
+    // Set target dates
+    const christmas = new Date("Dec 25, 2025 00:00:00").getTime();
+    const newYear = new Date("Jan 1, 2026 00:00:00").getTime();
+
+    countdown(christmas, "christmas");
+    countdown(newYear, "newyear");
+  </script>
+</body>
+</html>
